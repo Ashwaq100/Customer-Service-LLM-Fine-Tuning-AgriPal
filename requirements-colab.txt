@@ -1,0 +1,11 @@
+# AgroBot — COLAB GPU training (notebook 02 only).
+# Run this INSIDE a Colab GPU runtime, not on your laptop. Torch/Unsloth pull
+# CUDA wheels that won't install on macOS. The notebook also has this as a cell.
+#   pip install -r requirements-colab.txt
+unsloth
+trl>=0.9
+peft>=0.11
+accelerate>=0.30
+bitsandbytes>=0.43
+datasets>=2.18
+# torch is preinstalled in Colab; let Unsloth manage its version.

@@ -1,0 +1,89 @@
+# ====================================================================
+# AgriPal / AgroBot — .gitignore
+# Keeps secrets, local environments, caches, model weights, and
+# unapproved data out of the GitHub repository.
+# ====================================================================
+
+# --- macOS / editor junk ---
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/
+
+# --- Secrets / environment files (NEVER commit real values) ---
+.env
+.env.*
+!.env.example
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# --- Virtual environments ---
+.venv/
+venv/
+env/
+ENV/
+
+# --- Node / frontend ---
+node_modules/
+02_src/agripal_interface/dist/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# --- Logs & temp files ---
+*.log
+*.tmp
+logs/
+
+# --- Model / training artifacts (weights, optimizer states, quantized) ---
+*.safetensors
+*.pt
+*.pth
+*.bin
+*.gguf
+*.ckpt
+
+# ====================================================================
+# 01_data — commit ONLY the approved files (strict whitelist).
+# Ignore everything under 01_data, then re-include approved paths.
+# ====================================================================
+/01_data/*
+
+# Product catalog used for lookup / RAG
+!/01_data/agrobot_lookup_USE_THIS.csv
+
+# Frozen golden test set (and its docs/)
+!/01_data/01_test_set/
+
+# Cleaned training data — ONLY final_clean/ (not cleaned_old_with_labels/,
+# generated_data/, or anything else under 02_cleaned_data/)
+!/01_data/02_cleaned_data/
+/01_data/02_cleaned_data/*
+!/01_data/02_cleaned_data/final_clean/
+
+# Current golden-set evaluation results — top-level files ONLY
+# (not old_eval/ and not judge_logs/)
+!/01_data/05_evaluation_results/
+/01_data/05_evaluation_results/*
+!/01_data/05_evaluation_results/benchmark_table.md
+!/01_data/05_evaluation_results/golden_eval_judge_results.jsonl
+!/01_data/05_evaluation_results/golden_eval_judge_summary.json
+!/01_data/05_evaluation_results/golden_eval_outputs.jsonl
+!/01_data/05_evaluation_results/golden_eval_scores.csv
+
+# Explicitly NOT committed (covered by the rules above, listed for clarity):
+#   01_data/00_raw_data_original/             raw source data
+#   01_data/00_raw_data_original_fixed/       raw source data
+#   01_data/02_cleaned_data/cleaned_old_with_labels/
+#   01_data/02_cleaned_data/generated_data/
+#   01_data/03_checkpoints/                   LoRA checkpoints + optimizer states
+#   01_data/04_final_model/                   local adapter / merged weights
+#   01_data/05_evaluation_results/old_eval/   stale evaluation files
+#   01_data/outputs/                          generated script outputs
+#   01_data/reports/                          generated manifests / reports

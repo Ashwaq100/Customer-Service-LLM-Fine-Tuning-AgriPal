@@ -1,0 +1,28 @@
+# AgroBot — LOCAL tooling (laptop, no GPU).
+# Used by every script in 02_src/scripts/: validation, lookup, guardrails, inference
+# (stub model), evaluation utils, reference backfill, notebook builder.
+# Install:  pip install -r requirements.txt
+pandas>=2.0
+openpyxl>=3.1        # read the .xlsx catalog / QA pairs
+nbformat>=5.9        # generate the notebooks
+
+# Web backend (02_src/app/) — serves the AgriPal UI + AgroBot pipeline + saved benchmark.
+# Install:  pip install fastapi "uvicorn[standard]" python-multipart pydantic
+fastapi>=0.110
+uvicorn>=0.29
+python-multipart>=0.0.9
+pydantic>=2.0        # request/response models (app/schemas.py uses the v2 field_validator)
+
+# Optional — only for the remote-GPU backend path (app/remote_model.py). Improves
+# TLS certificate verification; the code falls back to system certs if it's absent.
+# certifi>=2024.0
+
+# Optional — only needed to run the LLM-as-judge in notebook 04 (judge = gpt-4o).
+# Needs an API key (OPENAI_API_KEY); nest_asyncio lets it run inside the notebook loop.
+# openai>=1.0
+# nest_asyncio>=1.6
+
+# Optional — only needed to run the REAL fine-tuned model locally (GPU env).
+# Loading the base bnb-4bit Qwen3-4B requires CUDA + bitsandbytes; on a laptop
+# the backend runs in stub mode (set AGROBOT_ALLOW_STUB=1). See 02_src/app/README.md.
+# torch  transformers  peft  bitsandbytes  accelerate
